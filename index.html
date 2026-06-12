@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AI Cosmos — An interactive 3D galaxy of artificial intelligence concepts. Explore neural networks, transformers, diffusion models, and more in an immersive space experience." />
+  <title>AI Cosmos — Galaxy of Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Three.js canvas container -->
+  <div id="canvas-container">
+    <canvas id="three-canvas"></canvas>
+  </div>
+
+  <!-- Background nebula overlay -->
+  <div id="nebula-overlay"></div>
+
+  <!-- Header HUD -->
+  <header id="hud-header">
+    <div id="hud-logo">
+      <span class="logo-icon">✦</span>
+      <span class="logo-text">AI <strong>COSMOS</strong></span>
+    </div>
+    <div id="hud-hint">
+      <span class="hint-icon">⊙</span>
+      Click a star to explore
+    </div>
+  </header>
+
+  <!-- Star count indicator -->
+  <div id="star-count">
+    <span id="star-count-number">30</span> AI Concepts
+  </div>
+
+  <!-- Floating info card (hidden by default) -->
+  <div id="star-card" class="hidden" role="dialog" aria-modal="true" aria-labelledby="card-title">
+    <div id="card-header">
+      <div id="card-star-icon">★</div>
+      <h2 id="card-title">Star Name</h2>
+      <button id="card-close" aria-label="Close card">×</button>
+    </div>
+    <div id="card-body">
+      <div id="card-loader" class="hidden">
+        <div class="spinner"></div>
+        <span>Channeling cosmic wisdom…</span>
+      </div>
+      <p id="card-text"></p>
+    </div>
+    <div id="card-footer">
+      <span class="card-tag">AI Concept</span>
+    </div>
+  </div>
+
+  <!-- Tooltip label on hover -->
+  <div id="star-tooltip" class="hidden"></div>
+
+  <!-- Subtle corner decoration -->
+  <div id="corner-decoration">
+    <div class="corner-ring ring-1"></div>
+    <div class="corner-ring ring-2"></div>
+    <div class="corner-ring ring-3"></div>
+  </div>
+
+  <!-- Three.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- OrbitControls from CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+  <script type="module">
+    import { fetchStarDescription } from './api.js';
+    // Expose to global scope so main.js (classic script) can access it
+    window.fetchStarDescription = fetchStarDescription;
+  </script>
+
+  <!--
+    main.js listens for the 'load' event, which fires after all scripts
+    (including modules) have been parsed — so fetchStarDescription is available.
+  -->
+  <script src="main.js"></script>
+</body>
+</html>
